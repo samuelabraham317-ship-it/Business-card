@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>asBERYL - Samuel Manoj</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #f5f5f5; padding: 20px; line-height: 1.6; }
+        .card { max-width: 500px; margin: 0 auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .header { background: white; color: white; padding: 40px 30px; text-align: center; }
+        .logo { width: 200px; height: 200px; margin: 0 auto 20px; }
+        .logo img { width: 100%; height: 100%; object-fit: contain; }
+        .tagline { font-size: 16px; color: #9F3036; margin-top: 10px; font-weight: 500; }
+        .details { padding: 30px; text-align: center; }
+        .name { font-size: 28px; font-weight: bold; color: #333; margin-bottom: 5px; }
+        .designation { font-size: 16px; color: #666; margin-bottom: 5px; }
+        .company { font-size: 18px; font-weight: 600; color: #9F3036; margin-bottom: 10px; }
+        .short-line { font-size: 14px; color: #888; font-style: italic; }
+        .buttons { padding: 0 30px 30px; }
+        .btn { display: block; width: 100%; padding: 16px; margin-bottom: 12px; background: #9F3036; color: white; text-decoration: none; border-radius: 12px; font-size: 16px; font-weight: 600; text-align: center; transition: all 0.3s; }
+        .btn:hover { background: #7d2629; transform: translateY(-2px); }
+        .btn-icon { margin-right: 8px; }
+        .qr-section { padding: 30px; text-align: center; background: #f9f9f9; }
+        .qr-code { width: 200px; height: 200px; margin: 0 auto 15px; background: white; border: 2px solid #ddd; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #999; }
+        .qr-caption { font-size: 14px; color: #666; }
+        .save-contact { padding: 30px; text-align: center; }
+        .btn-save { background: #333; }
+        .btn-save:hover { background: #000; }
+        .footer { padding: 20px; text-align: center; font-size: 12px; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="logo">
+                <img src="https://cdn.shopify.com/s/files/1/0714/3479/7227/files/Sam_abraham_create_the_same_logo_in_the_high_quality_cee2cd89-df8e-4289-b4e0-4e019ab32d81.jpg?v=1766131884" alt="asBERYL Logo">
+            </div>
+            <div class="tagline">Premium Comfort. Timeless Style.</div>
+        </div>
+        <div class="details">
+            <div class="name">Samuel Manoj</div>
+            <div class="designation">Owner/Director</div>
+            <div class="company">asBERYL</div>
+            <div class="short-line">Minimal essentials for everyday wear.</div>
+        </div>
+        <div class="buttons">
+            <a href="tel:+971553625319" class="btn"><span class="btn-icon">📞</span> Call Now</a>
+            <a href="https://wa.me/971553625319" class="btn"><span class="btn-icon">💬</span> WhatsApp</a>
+            <a href="mailto:support@asberyl.com" class="btn"><span class="btn-icon">✉️</span> Email</a>
+            <a href="https://www.asberyl.com" target="_blank" class="btn"><span class="btn-icon">🌐</span> Website</a>
+            <a href="https://instagram.com/asberyl.official" target="_blank" class="btn"><span class="btn-icon">📸</span> Instagram</a>
+        </div>
+        <div class="qr-section">
+            <div class="qr-code">QR Code</div>
+            <div class="qr-caption">Scan & save contact</div>
+        </div>
+        <div class="save-contact">
+            <a href="#" onclick="downloadVCard(); return false;" class="btn btn-save">Add to Contacts</a>
+        </div>
+        <div class="footer">Hannah Enterprises FZE | asBERYL</div>
+    </div>
+    <script>
+        function downloadVCard() {
+            const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:Samuel Manoj
+N:Manoj;Samuel;;;
+TITLE:Owner/Director
+ORG:Hannah Enterprises FZE;asBERYL
+TEL;TYPE=CELL:+971553625319
+EMAIL:support@asberyl.com
+URL:https://www.asberyl.com
+NOTE:Minimal essentials for everyday wear.
+END:VCARD`;
+            const blob = new Blob([vcard], { type: 'text/vcard' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Samuel_Manoj_asBERYL.vcf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
